@@ -52,7 +52,7 @@
 | -------- | -------------------- |
 | PHP      | 8.2+                 |
 | Laravel  | 12, 13               |
-| Filament | 4.13+, 5.x           |
+| Filament | 4.17.5+, 5.12.5+     |
 <!-- #endregion requirements -->
 
 ## Установка
@@ -566,8 +566,7 @@ protected static bool $hasRelationNavigatorBadge = false;
 ```
 
 Relation manager, у которого бейдж вкладки в Filament загружается лениво
-(`protected static ?bool $isBadgeLazyLoaded = true;` или `$isBadgeDeferred` в
-Filament 4.13), загружается лениво и в меню, даже с `'badges' => true`.
+(`protected static ?bool $isBadgeLazyLoaded = true;`), загружается лениво и в меню, даже с `'badges' => true`.
 
 Представления меню, которые не умеют загружать бейджи позже (представления
 пакета, опубликованные до 1.3, или ваши пресеты, которые сами выводят

@@ -4,6 +4,19 @@ All notable changes to `filament-relation-navigator` are documented here.
 
 ## Unreleased
 
+### Changed
+
+- Requires Filament `^4.17.5|^5.12.5` (was `^4.13|^5.0`). Relation pages rely on two fixes in these versions: Filament checks the record against the resource query again at every Livewire request ([GHSA-6p72-cx74-63f5](https://github.com/filamentphp/filament/security/advisories/GHSA-6p72-cx74-63f5), from 4.15 and 5.10), and the routes of a nested resource run that resource's own route middleware ([filamentphp/filament#21254](https://github.com/filamentphp/filament/pull/21254), from 4.17.5 and 5.12.5). Composer already skipped the older versions, because they have published security advisories, unless its audit blocking is turned off.
+
+### Tests
+
+- A relation page answers 404 once its record leaves the resource query, and the relation pages of a nested resource run its route middleware.
+- The lowest rows of the CI test the package's own minimum: a plain `filament/filament:4.*` replaced it, so they ran the lowest Filament 4 that Composer accepted (4.17.1 on the last run), not the package's minimum. The CI also tests the lowest allowed Filament 5.
+
+### Documentation
+
+- The requirements and the upgrade guide are updated in every language. The note about `$isBadgeDeferred` on Filament 4.13 is gone.
+
 ## 1.8.1 - 2026-11-15
 
 The package stays out of the relation managers and the lists that do not use it, and keeps the key of the last breadcrumb. The documentation site reads better on phones. No API changes.

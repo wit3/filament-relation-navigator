@@ -7,6 +7,10 @@ composer update wit3/filament-relation-navigator
 php artisan filament:assets
 ```
 
+## To 1.9
+
+Nothing to change in your code. **Filament 4.17.5 or 5.12.5 is now the lowest version allowed**: Composer updates it with the package (`composer update filament/filament wit3/filament-relation-navigator -W`). On these versions Filament checks the record against the resource query at every request and runs the route middleware of nested resources, and relation pages rely on both.
+
 ## To 1.7
 
 Nothing to change. When record navigation is on, **nested resources show previous and next** too, within the same parent record, in the order of the parent's relation manager when the nested resource is its related resource (`$relatedResource`). To hide them on a nested resource, return `false` from `hasRelationNavigatorRecordNavigation()` on its pages or on the resource.

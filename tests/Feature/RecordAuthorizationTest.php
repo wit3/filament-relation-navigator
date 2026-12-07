@@ -1,11 +1,14 @@
 <?php
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Gate;
+use Livewire\Livewire;
 use Wit3\FilamentRelationNavigator\RelationNavigator;
 use Wit3\FilamentRelationNavigator\Tests\Fixtures\Models\Author;
 use Wit3\FilamentRelationNavigator\Tests\Fixtures\Models\User;
 use Wit3\FilamentRelationNavigator\Tests\Fixtures\Policies\AuthorPolicy;
 use Wit3\FilamentRelationNavigator\Tests\Fixtures\Resources\Authors\AuthorResource;
+use Wit3\FilamentRelationNavigator\Tests\Fixtures\Resources\Authors\Pages\AuthorRelationPage;
 
 beforeEach(function (): void {
     $this->actingAs(User::create(['name' => 'Admin', 'email' => 'admin@example.com', 'password' => 'secret']));
@@ -61,10 +64,24 @@ it('denies the relation pages of a record the user cannot view, wherever the vie
     'no view or edit page' => 'index-only-authors',
 ]);
 
+it('drops a record that leaves the resource query while its relation page is open', function (): void {
+    $author = Author::create(['name' => 'Ada Lovelace']);
+
+    $page = Livewire::test(AuthorRelationPage::class, ['record' => $author->getKey(), 'relationPage' => 'posts'])
+        ->assertOk();
+
+    $page->call('$refresh')->assertOk();
+
+    // Moved out of the scope (another tenant, archived...): Filament checks
+    // the record against the resource query again at every request.
+    AuthorResource::$options['query'] = fn (Builder $query): Builder => $query->whereKeyNot($author->getKey());
+
+    $page->call('$refresh')->assertNotFound();
+});
+
 it('answers 404 when the policy denies as not found', function (): void {
     $hidden = Author::create(['name' => 'Hidden']);
 
-    // (The view page itself answers 404 from Filament 4.16; 4.13 says 403.)
     $this->get("/admin/authors/{$hidden->getKey()}/posts")->assertNotFound();
     $this->get("/admin/auto-authors/{$hidden->getKey()}/posts")->assertNotFound();
 });

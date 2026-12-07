@@ -51,7 +51,7 @@ pasa de una a otra desde un **menú en el breadcrumb**.
 | -------- | -------------------- |
 | PHP      | 8.2+                 |
 | Laravel  | 12, 13               |
-| Filament | 4.13+, 5.x           |
+| Filament | 4.17.5+, 5.12.5+     |
 <!-- #endregion requirements -->
 
 ## Instalación
@@ -567,8 +567,7 @@ protected static bool $hasRelationNavigatorBadge = false;
 ```
 
 Un relation manager cuyo badge de pestaña es lazy en Filament
-(`protected static ?bool $isBadgeLazyLoaded = true;`, o `$isBadgeDeferred` en
-Filament 4.13) también es lazy en el menú, incluso con `'badges' => true`.
+(`protected static ?bool $isBadgeLazyLoaded = true;`) también es lazy en el menú, incluso con `'badges' => true`.
 
 Las vistas del menú que no pueden cargar los badges después (vistas del paquete
 publicadas antes de la 1.3, o presets propios que muestran `$item->badge` por

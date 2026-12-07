@@ -1,6 +1,8 @@
 <?php
 
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use Wit3\FilamentRelationNavigator\Tests\Fixtures\Http\NestedPostsMiddleware;
 use Wit3\FilamentRelationNavigator\Tests\Fixtures\Models\Author;
 use Wit3\FilamentRelationNavigator\Tests\Fixtures\Models\Team;
 use Wit3\FilamentRelationNavigator\Tests\Fixtures\Models\User;
@@ -42,6 +44,19 @@ describe('nested resources', function (): void {
     it('does not open a child under the wrong parent', function (): void {
         $this->get("/admin/authors/{$this->stranger->getKey()}/posts/{$this->post->getKey()}/revisions")
             ->assertNotFound();
+    });
+
+    it('runs the route middleware of the nested resource on its relation pages', function (): void {
+        $base = "/admin/authors/{$this->author->getKey()}/posts/{$this->post->getKey()}";
+
+        $route = Route::getRoutes()->match(Request::create("{$base}/revisions"));
+
+        expect($route->gatherMiddleware())->toContain(NestedPostsMiddleware::class);
+
+        NestedPostsMiddleware::$deny = true;
+
+        $this->get($base)->assertForbidden();
+        $this->get("{$base}/revisions")->assertForbidden();
     });
 });
 

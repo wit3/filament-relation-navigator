@@ -7,6 +7,10 @@ composer update wit3/filament-relation-navigator
 php artisan filament:assets
 ```
 
+## Auf 1.9
+
+In Ihrem Code ist nichts zu ändern. **Filament 4.17.5 oder 5.12.5 ist jetzt die niedrigste unterstützte Version**: Composer aktualisiert sie zusammen mit dem Package (`composer update filament/filament wit3/filament-relation-navigator -W`). Ab diesen Versionen prüft Filament den Datensatz bei jeder Anfrage erneut gegen die Query der Resource und wendet die Middleware verschachtelter Resources an; die Relation-Seiten verlassen sich auf beides.
+
 ## Auf 1.7
 
 Nichts zu ändern. Wenn die Datensatznavigation aktiv ist, **zeigen auch verschachtelte Resources vorherigen und nächsten Datensatz**, innerhalb desselben übergeordneten Datensatzes, in der Reihenfolge des Relation Managers der übergeordneten Resource, wenn die verschachtelte Resource seine Related Resource ist (`$relatedResource`). Um sie auf einer verschachtelten Resource auszublenden, gib `false` aus `hasRelationNavigatorRecordNavigation()` auf ihren Seiten oder auf der Resource zurück.

@@ -36,6 +36,7 @@ class TestCase extends Orchestra
         Fixtures\Resources\Authors\RelationManagers\PostsRelationManager::$menuBadge = true;
         Fixtures\Resources\Authors\RelationManagers\PostsRelationManager::$configureRelationPageActionUsing = null;
         Fixtures\Resources\Authors\RelationManagers\PostsRelationManager::$relatedResourceForTests = null;
+        Fixtures\Http\NestedPostsMiddleware::$deny = false;
 
         parent::tearDown();
     }

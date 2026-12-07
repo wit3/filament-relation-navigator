@@ -9,6 +9,7 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Wit3\FilamentRelationNavigator\Tests\Fixtures\Models\Author;
 use Wit3\FilamentRelationNavigator\Tests\Fixtures\Resources\Authors\Pages\AuthorHistory;
@@ -37,6 +38,16 @@ class AuthorResource extends Resource
      * @var array<string, mixed>
      */
     public static array $options = [];
+
+    /**
+     * @return Builder<Author>
+     */
+    public static function getEloquentQuery(): Builder
+    {
+        $query = parent::getEloquentQuery();
+
+        return isset(static::$options['query']) ? (static::$options['query'])($query) : $query;
+    }
 
     public static function hasRelationPageLinks(): bool
     {

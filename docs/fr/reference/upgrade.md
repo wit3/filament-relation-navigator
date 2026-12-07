@@ -7,6 +7,10 @@ composer update wit3/filament-relation-navigator
 php artisan filament:assets
 ```
 
+## Vers la 1.9
+
+Rien à changer dans votre code. **La version minimale de Filament est désormais la 4.17.5 ou la 5.12.5** : Composer la met à jour avec le package (`composer update filament/filament wit3/filament-relation-navigator -W`). À partir de ces versions, Filament revérifie l'enregistrement avec la requête de la resource à chaque requête et applique les middlewares des resources imbriquées, et les pages de relation s'appuient sur les deux.
+
 ## Vers la 1.7
 
 Rien à changer. Quand la navigation entre enregistrements est activée, **les ressources imbriquées affichent aussi précédent et suivant**, au sein du même enregistrement parent, dans l'ordre du relation manager du parent quand la ressource imbriquée est sa related resource (`$relatedResource`). Pour les masquer sur une ressource imbriquée, renvoyez `false` depuis `hasRelationNavigatorRecordNavigation()` sur ses pages ou sur la ressource.

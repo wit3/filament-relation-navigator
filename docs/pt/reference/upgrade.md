@@ -7,6 +7,10 @@ composer update wit3/filament-relation-navigator
 php artisan filament:assets
 ```
 
+## Para a 1.9
+
+Nada a mudar no seu código. **A versão mínima do Filament agora é a 4.17.5 ou a 5.12.5**: o Composer a atualiza junto com o pacote (`composer update filament/filament wit3/filament-relation-navigator -W`). A partir dessas versões o Filament verifica de novo o registro com a query do resource a cada requisição e aplica os middleware dos resources aninhados, e as páginas de relação dependem das duas coisas.
+
 ## Para a 1.7
 
 Nada a mudar. Quando a navegação entre registros está ligada, **os resources aninhados também mostram anterior e próximo**, dentro do mesmo registro pai, na ordem do relation manager do pai quando o resource aninhado é o related resource dele (`$relatedResource`). Para escondê-los em um resource aninhado, retorne `false` de `hasRelationNavigatorRecordNavigation()` nas páginas dele ou no resource.

@@ -41,7 +41,7 @@ sua**, e passa dall'una all'altra con un **menu nella breadcrumb**.
 | --------- | -------------------- |
 | PHP       | 8.2+                 |
 | Laravel   | 12, 13               |
-| Filament  | 4.13+, 5.x           |
+| Filament  | 4.17.5+, 5.12.5+     |
 <!-- #endregion requirements -->
 
 ## Installazione
@@ -556,8 +556,7 @@ protected static bool $hasRelationNavigatorBadge = false;
 ```
 
 Un relation manager con il badge della scheda lazy in Filament
-(`protected static ?bool $isBadgeLazyLoaded = true;`, o `$isBadgeDeferred` su
-Filament 4.13) è lazy anche nel menu, anche con `'badges' => true`.
+(`protected static ?bool $isBadgeLazyLoaded = true;`) è lazy anche nel menu, anche con `'badges' => true`.
 
 Le viste del menu che non sanno caricare i badge dopo (viste del package
 pubblicate prima della 1.3, o preset tuoi che mostrano `$item->badge` da soli)

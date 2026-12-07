@@ -49,7 +49,7 @@
 | -------- | -------------------- |
 | PHP      | 8.2+                 |
 | Laravel  | 12, 13               |
-| Filament | 4.13+, 5.x           |
+| Filament | 4.17.5+, 5.12.5+     |
 <!-- #endregion requirements -->
 
 ## التثبيت
@@ -554,8 +554,7 @@ protected static bool $hasRelationNavigatorBadge = false;
 ```
 
 الـ relation manager الذي تكون شارة تبويبه مؤجلة التحميل (lazy) في Filament
-(`protected static ?bool $isBadgeLazyLoaded = true;`، أو `$isBadgeDeferred` في
-Filament 4.13) تكون شارته مؤجلة في القائمة أيضًا، حتى مع `'badges' => true`.
+(`protected static ?bool $isBadgeLazyLoaded = true;`) تكون شارته مؤجلة في القائمة أيضًا، حتى مع `'badges' => true`.
 
 قوالب القائمة التي لا تستطيع تحميل الشارات لاحقًا (قوالب الحزمة المنشورة قبل
 1.3، أو أنماطك الخاصة التي تعرض `$item->badge` بنفسها) تحصل عليها مع الصفحة،

@@ -39,7 +39,7 @@ Filament のリソースにあるリレーションマネージャーそれぞ�
 | ---------- | -------------------- |
 | PHP        | 8.2+                 |
 | Laravel    | 12, 13               |
-| Filament   | 4.13+, 5.x           |
+| Filament   | 4.17.5+, 5.12.5+     |
 <!-- #endregion requirements -->
 
 ## インストール
@@ -469,7 +469,7 @@ public function hasRelationNavigatorBadges(): bool
 protected static bool $hasRelationNavigatorBadge = false;
 ```
 
-Filament でタブのバッジを遅延読み込みにしているリレーションマネージャー（`protected static ?bool $isBadgeLazyLoaded = true;`、Filament 4.13 では `$isBadgeDeferred`）は、`'badges' => true` の場合でもメニューで遅延読み込みになります。
+Filament でタブのバッジを遅延読み込みにしているリレーションマネージャー（`protected static ?bool $isBadgeLazyLoaded = true;`）は、`'badges' => true` の場合でもメニューで遅延読み込みになります。
 
 後からバッジを読み込めないメニュービュー（1.3 より前に公開したパッケージのビューや、`$item->badge` を自分で描画する独自のプリセット）は、これまでどおりページと一緒にバッジを受け取ります。表示されなくなるものはありません。
 

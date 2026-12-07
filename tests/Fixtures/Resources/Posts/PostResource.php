@@ -5,6 +5,7 @@ namespace Wit3\FilamentRelationNavigator\Tests\Fixtures\Resources\Posts;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Wit3\FilamentRelationNavigator\Concerns\HasRelationPages;
+use Wit3\FilamentRelationNavigator\Tests\Fixtures\Http\NestedPostsMiddleware;
 use Wit3\FilamentRelationNavigator\Tests\Fixtures\Models\Post;
 use Wit3\FilamentRelationNavigator\Tests\Fixtures\Resources\Authors\AuthorResource;
 use Wit3\FilamentRelationNavigator\Tests\Fixtures\Resources\Posts\Pages\ViewPost;
@@ -22,6 +23,11 @@ class PostResource extends Resource
     protected static ?string $parentResource = AuthorResource::class;
 
     protected static ?string $recordTitleAttribute = 'title';
+
+    /**
+     * @var string | array<string>
+     */
+    protected static string|array $routeMiddleware = NestedPostsMiddleware::class;
 
     public static function infolist(Schema $schema): Schema
     {

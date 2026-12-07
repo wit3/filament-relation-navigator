@@ -52,7 +52,7 @@ et passez de l'une à l'autre depuis un **menu dans le fil d'Ariane**.
 | -------- | -------------------- |
 | PHP      | 8.2+                 |
 | Laravel  | 12, 13               |
-| Filament | 4.13+, 5.x           |
+| Filament | 4.17.5+, 5.12.5+     |
 <!-- #endregion requirements -->
 
 ## Installation
@@ -573,8 +573,7 @@ protected static bool $hasRelationNavigatorBadge = false;
 ```
 
 Un relation manager dont le badge d'onglet est lazy dans Filament
-(`protected static ?bool $isBadgeLazyLoaded = true;`, ou `$isBadgeDeferred` sur
-Filament 4.13) est lazy aussi dans le menu, même avec `'badges' => true`.
+(`protected static ?bool $isBadgeLazyLoaded = true;`) est lazy aussi dans le menu, même avec `'badges' => true`.
 
 Les vues du menu qui ne savent pas charger les badges plus tard (vues du
 package publiées avant la 1.3, ou presets à vous qui affichent `$item->badge`

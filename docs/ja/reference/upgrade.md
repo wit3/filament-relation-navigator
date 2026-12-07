@@ -7,6 +7,10 @@ composer update wit3/filament-relation-navigator
 php artisan filament:assets
 ```
 
+## 1.9 へ
+
+コードの変更は不要です。**対応する Filament の最低バージョンは 4.17.5 または 5.12.5 になりました**。Composer がパッケージと一緒に更新します（`composer update filament/filament wit3/filament-relation-navigator -W`）。これらのバージョンから Filament はリクエストごとにリソースのクエリでレコードを再確認し、ネストされたリソースのルートミドルウェアを適用します。リレーションページはこの両方に依存しています。
+
 ## 1.7 へ
 
 変更は不要です。レコードナビゲーションが有効な場合、**ネストされたリソースでも前後のレコードが表示されます**。同じ親レコードの範囲内で、ネストされたリソースが親のリレーションマネージャーの関連リソース（`$relatedResource`）であれば、そのリレーションマネージャーの並び順に従います。ネストされたリソースで非表示にするには、そのページまたはリソースの `hasRelationNavigatorRecordNavigation()` から `false` を返してください。

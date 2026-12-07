@@ -7,6 +7,10 @@ composer update wit3/filament-relation-navigator
 php artisan filament:assets
 ```
 
+## 升级到 1.9
+
+代码无需修改。**允许的最低 Filament 版本现在是 4.17.5 或 5.12.5**：Composer 会随本包一起更新它（`composer update filament/filament wit3/filament-relation-navigator -W`）。从这些版本起，Filament 会在每次请求时用 resource 的查询重新校验记录，并应用嵌套 resource 的路由中间件，关系页面依赖这两点。
+
 ## 升级到 1.7
 
 无需修改。开启记录导航后，**嵌套 resource 也会显示上一条和下一条**，范围限定在同一个父记录内；当嵌套 resource 是父级 relation manager 的关联 resource（`$relatedResource`）时，按该 relation manager 的顺序切换。要在某个嵌套 resource 上隐藏它们，在其页面或 resource 上让 `hasRelationNavigatorRecordNavigation()` 返回 `false`。

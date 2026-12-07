@@ -53,7 +53,7 @@ wechsle zwischen ihnen über ein **Menü in der Breadcrumb**.
 | -------- | -------------------- |
 | PHP      | 8.2+                 |
 | Laravel  | 12, 13               |
-| Filament | 4.13+, 5.x           |
+| Filament | 4.17.5+, 5.12.5+     |
 <!-- #endregion requirements -->
 
 ## Installation
@@ -573,8 +573,7 @@ protected static bool $hasRelationNavigatorBadge = false;
 ```
 
 Ein Relation Manager, dessen Tab-Badge in Filament lazy ist
-(`protected static ?bool $isBadgeLazyLoaded = true;`, oder `$isBadgeDeferred`
-in Filament 4.13), ist auch im Menü lazy, selbst mit `'badges' => true`.
+(`protected static ?bool $isBadgeLazyLoaded = true;`), ist auch im Menü lazy, selbst mit `'badges' => true`.
 
 Menü-Views, die Badges nicht nachladen können (vor 1.3 veröffentlichte Views
 des Packages oder eigene Presets, die `$item->badge` selbst rendern), bekommen

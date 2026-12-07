@@ -26,7 +26,7 @@ composer format         # Pint
 cd docs && npm ci && npm run build   # documentation site
 ```
 
-CI runs the suite on Filament 4 and 5, Laravel 12 and 13, PHP 8.2-8.5 and the lowest allowed versions (Filament 4.13, Livewire 3.8). Anything you use must exist there.
+CI runs the suite on Filament 4 and 5, Laravel 12 and 13, PHP 8.2-8.5 and the lowest allowed versions (Filament 4.17.5 and 5.12.5). Anything you use must exist there.
 
 ## Rules
 

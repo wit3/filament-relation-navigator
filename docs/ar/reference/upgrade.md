@@ -7,6 +7,10 @@ composer update wit3/filament-relation-navigator
 php artisan filament:assets
 ```
 
+## إلى 1.9
+
+لا شيء لتغييره في الكود. **أدنى إصدار مسموح به من Filament أصبح 4.17.5 أو 5.12.5**: يحدّثه Composer مع الحزمة (`composer update filament/filament wit3/filament-relation-navigator -W`). منذ هذه الإصدارات يعيد Filament التحقق من السجل عبر استعلام الـ resource في كل طلب ويطبّق الـ middleware الخاصة بالـ resources المتداخلة، وتعتمد صفحات العلاقات على الأمرين.
+
 ## إلى 1.7
 
 لا شيء لتغييره. عندما يكون التنقل بين السجلات مفعلًا، **تعرض الـ resources المتداخلة زري السابق والتالي** أيضًا، ضمن السجل الأب نفسه، بترتيب الـ relation manager الخاص بالأب عندما يكون الـ resource المتداخل هو الـ related resource الخاص به (`$relatedResource`). لإخفائهما في resource متداخل، أعد `false` من `hasRelationNavigatorRecordNavigation()` على صفحاته أو على الـ resource.

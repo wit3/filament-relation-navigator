@@ -38,7 +38,7 @@
 | -------- | -------------------- |
 | PHP      | 8.2+                 |
 | Laravel  | 12, 13               |
-| Filament | 4.13+, 5.x           |
+| Filament | 4.17.5+, 5.12.5+     |
 <!-- #endregion requirements -->
 
 ## 安装
@@ -468,7 +468,7 @@ public function hasRelationNavigatorBadges(): bool
 protected static bool $hasRelationNavigatorBadge = false;
 ```
 
-在 Filament 中标签页徽章为 lazy 的 relation manager（`protected static ?bool $isBadgeLazyLoaded = true;`，或 Filament 4.13 上的 `$isBadgeDeferred`），在菜单中也是 lazy 的，即使设置了 `'badges' => true`。
+在 Filament 中标签页徽章为 lazy 的 relation manager（`protected static ?bool $isBadgeLazyLoaded = true;`），在菜单中也是 lazy 的，即使设置了 `'badges' => true`。
 
 无法延迟加载徽章的菜单视图（1.3 之前发布的本包视图，或自己渲染 `$item->badge` 的自定义预设）会像以前一样随页面获得徽章：不会有任何东西消失。
 

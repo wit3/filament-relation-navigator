@@ -15,10 +15,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        # `constraint`: the lowest rows keep the package's own minimum, which a
+        # plain major (`4.*`) would replace.
         include:
           - { php: '8.2', laravel: '12.*', testbench: '10.*', filament: '4.*', pest: '3.*' }
-          - { php: '8.2', laravel: '12.*', testbench: '10.*', filament: '4.*', pest: '3.*', lowest: true }
+          - { php: '8.2', laravel: '12.*', testbench: '10.*', filament: '4.*', pest: '3.*', lowest: true, constraint: '^4.17.5' }
           - { php: '8.3', laravel: '12.*', testbench: '10.*', filament: '5.*', pest: '4.*' }
+          - { php: '8.3', laravel: '12.*', testbench: '10.*', filament: '5.*', pest: '4.*', lowest: true, constraint: '^5.12.5' }
           - { php: '8.4', laravel: '13.*', testbench: '11.*', filament: '4.*', pest: '4.*' }
           - { php: '8.4', laravel: '13.*', testbench: '11.*', filament: '5.*', pest: '4.*' }
           - { php: '8.5', laravel: '13.*', testbench: '11.*', filament: '5.*', pest: '4.*' }
@@ -42,7 +45,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          composer require "laravel/framework:${{ matrix.laravel }}" "orchestra/testbench:${{ matrix.testbench }}" "filament/filament:${{ matrix.filament }}" --no-interaction --no-update
+          composer require "laravel/framework:${{ matrix.laravel }}" "orchestra/testbench:${{ matrix.testbench }}" "filament/filament:${{ matrix.constraint || matrix.filament }}" --no-interaction --no-update
           composer require --dev "pestphp/pest:${{ matrix.pest }}" "pestphp/pest-plugin-laravel:${{ matrix.pest }}" "pestphp/pest-plugin-livewire:${{ matrix.pest }}" --no-interaction --no-update
           composer update --prefer-dist --no-interaction --with-all-dependencies ${{ matrix.lowest && '--prefer-lowest --prefer-stable' || '' }}
 
