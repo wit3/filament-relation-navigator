@@ -4,6 +4,10 @@ All notable changes to `filament-relation-navigator` are documented here.
 
 ## Unreleased
 
+## 1.9.0 - 2026-12-07
+
+Filament 4.17.5 or 5.12.5 is now the lowest version allowed. No API changes.
+
 ### Changed
 
 - Requires Filament `^4.17.5|^5.12.5` (was `^4.13|^5.0`). Relation pages rely on two fixes in these versions: Filament checks the record against the resource query again at every Livewire request ([GHSA-6p72-cx74-63f5](https://github.com/filamentphp/filament/security/advisories/GHSA-6p72-cx74-63f5), from 4.15 and 5.10), and the routes of a nested resource run that resource's own route middleware ([filamentphp/filament#21254](https://github.com/filamentphp/filament/pull/21254), from 4.17.5 and 5.12.5). Composer already skipped the older versions, because they have published security advisories, unless its audit blocking is turned off.
