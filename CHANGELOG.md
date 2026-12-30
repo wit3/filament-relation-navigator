@@ -4,6 +4,10 @@ All notable changes to `filament-relation-navigator` are documented here.
 
 ## Unreleased
 
+### Tests
+
+- The PHP 8.2 rows of the CI install again. openspout, which Filament requires, fixed three security advisories only in versions for PHP 8.3 and later, so Composer blocked every version that PHP 8.2 can use. The CI ignores those three advisories, on PHP 8.2 only.
+
 ## 1.9.0 - 2026-12-07
 
 Filament 4.17.5 or 5.12.5 is now the lowest version allowed. No API changes.
