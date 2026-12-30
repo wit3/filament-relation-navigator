@@ -43,6 +43,15 @@ jobs:
         if: matrix.pest == '3.*'
         run: composer remove --dev pestphp/pest-plugin-browser larastan/larastan --no-update --no-interaction
 
+      # openspout 4.33.2 fixes these advisories but requires PHP 8.3, so on 8.2
+      # Composer blocks every version that Filament 4 can use. Only these three
+      # are ignored, and only here. Remove with the PHP 8.2 rows, or once a
+      # fixed openspout supports 8.2.
+      # GHSA-7g7f-p94m-g5hm, GHSA-pq3h-25qj-3r5g, GHSA-84qc-g7hh-cwgg
+      - name: Ignore the openspout advisories without a fix for PHP 8.2
+        if: matrix.php == '8.2'
+        run: composer config --json audit.ignore '["PKSA-9jxj-4k5r-h64d", "PKSA-q68c-y5mx-rvtm", "PKSA-fzw3-cjhk-3239"]'
+
       - name: Install dependencies
         run: |
           composer require "laravel/framework:${{ matrix.laravel }}" "orchestra/testbench:${{ matrix.testbench }}" "filament/filament:${{ matrix.constraint || matrix.filament }}" --no-interaction --no-update
