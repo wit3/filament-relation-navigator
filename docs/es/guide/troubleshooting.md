@@ -58,6 +58,19 @@ El storage es de solo lectura, así que las clases de página generadas van al d
 GeneratedRelationPages::useCachePath(storage_path('app/relation-pages'));
 ```
 
+## Composer no puede instalar Filament en PHP 8.2
+
+Si el error menciona `openspout/openspout`, la causa no es este paquete. Filament 4 y 5 requieren openspout 4, cuyas últimas [correcciones de seguridad](https://github.com/openspout/openspout/security/advisories) necesitan PHP 8.3 o posterior. Composer bloquea las versiones con avisos de seguridad conocidos, así que en PHP 8.2 no queda ninguna que instalar.
+
+- Actualiza a PHP 8.3 o posterior: es la verdadera solución.
+- Si todavía no puedes, indica a Composer que ignore los avisos de openspout en tu aplicación y repite el comando:
+
+  ```bash
+  composer config --json --merge audit.ignore '["openspout/openspout"]'
+  ```
+
+  Las vulnerabilidades siguen ahí: afectan a la lectura de archivos XLSX y ODS, así que no abras con openspout archivos de personas en las que no confías. Quita la excepción cuando uses PHP 8.3.
+
 ## Sigues atascado
 
 Pregunta en las [GitHub Discussions](https://github.com/wit3/filament-relation-navigator/discussions), o abre un [issue](https://github.com/wit3/filament-relation-navigator/issues) con tu versión de Filament y unas pocas líneas que reproduzcan el problema.
